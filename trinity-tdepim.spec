@@ -25,9 +25,9 @@
 Name:		trinity-%{tde_pkg}
 Summary:	Personal Information Management apps from the official Trinity release
 Version:	14.1.6
-Release:	1
+Release:	2
 Group:		Applications/Productivity
-URL:		http://www.trinitydesktop.org/
+URL:		https://www.trinitydesktop.org/
 
 License:	GPLv2+
 
