@@ -1,0 +1,33 @@
+diff -ruN a/libkcal/CMakeLists.txt b/libkcal/CMakeLists.txt
+--- a/libkcal/CMakeLists.txt
++++ b/libkcal/CMakeLists.txt
+@@ -109,7 +109,7 @@
+     htmlexportsettings.kcfgc htmlexport.cpp calendarnull.cpp
+     freebusyurlstore.cpp confirmsavedialog.cpp
+   VERSION 2.0.0
+-  LINK versit-static emailfunctions-static ktnef-shared kmime-shared tdeabc-shared ${LIBICAL_LIBRARIES}
++  LINK versit-static emailfunctions-static ktnef-shared kmime-shared tdeabc-shared ${LIBICAL_LIBRARIES} ${LIBICALSS_LIBRARIES}
+   DESTINATION ${LIB_INSTALL_DIR}
+ )
+ 
+diff -ruN a/libkcal/ConfigureChecks.cmake b/libkcal/ConfigureChecks.cmake
+--- a/libkcal/ConfigureChecks.cmake
++++ b/libkcal/ConfigureChecks.cmake
+@@ -11,6 +11,7 @@
+ 
+ # libical
+ pkg_search_module( LIBICAL libical )
++pkg_search_module( LIBICALSS libicalss )
+ if( LIBICAL_FOUND )
+   # check for libical >= 3.0
+   if( NOT (LIBICAL_VERSION VERSION_LESS "3.0") )
+@@ -24,6 +25,9 @@
+   if( NOT (LIBICAL_VERSION VERSION_LESS "0.46") )
+     add_definitions(-DUSE_LIBICAL_0_46)
+   endif( )
++  if( NOT LIBICALSS_FOUND )
++    tde_message_fatal( "libicalss is required, but not found on your system" )
++  endif( )
+ else( )
+   tde_message_fatal( "libical are required, but not found on your system" )
+ endif()

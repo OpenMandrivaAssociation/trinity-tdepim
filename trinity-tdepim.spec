@@ -36,6 +36,8 @@ License:	GPLv2+
 Source0:	https://mirror.ppa.trinitydesktop.org/trinity/releases/R%{version}/main/core/%{tarball_name}-%{version}.tar.xz
 Source1:	%{name}-rpmlintrc
 Patch0:		trinity-tdepim-libical4.patch
+# icalclassify is provided by libicalss.
+Patch1:		trinity-tdepim-libicalss.patch
 
 BuildSystem:    cmake
 
@@ -78,6 +80,7 @@ BuildRequires:  pkgconfig(libpcre2-posix)
 
 # ICAL support
 BuildRequires:  pkgconfig(libical)
+BuildRequires:  pkgconfig(libicalss)
 
 # GPG-ERROR support
 BuildRequires:  pkgconfig(gpg-error)
