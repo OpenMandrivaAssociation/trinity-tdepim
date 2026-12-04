@@ -1,7 +1,8 @@
 %bcond clang 1
 %bcond kitchensync 0
 %bcond gamin 1
-%bcond gnokii 1
+# Cooker gnokii still links libical.so.3, which is no longer shipped.
+%bcond gnokii 0
 %bcond xscreensaver 1
 
 # BUILD WARNING:
